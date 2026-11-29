@@ -19,3 +19,19 @@
     height: 20px;
   }
 }
+
+/* New Year wordmark (lib/season.ts): the hat sits above the letters, so the image is taller */
+.ny img {
+  height: 28px;
+}
+.ny.small img {
+  height: 24px;
+}
+@media (min-width: 900px) {
+  .ny img {
+    height: 34px;
+  }
+  .ny.small img {
+    height: 26px;
+  }
+}

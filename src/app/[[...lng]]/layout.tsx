@@ -5,6 +5,7 @@ import { I18nProvider } from "@/i18n/I18nProvider";
 import { resolveLocale, type LocaleParams } from "@/i18n/params";
 import { resources } from "@/i18n/resources";
 import { getT } from "@/i18n/server";
+import { CHRISTMAS, ICONS } from "@/lib/season";
 import { SITE_URL, site } from "@/lib/site";
 import "../globals.css";
 
@@ -46,6 +47,14 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     metadataBase: new URL(SITE_URL),
     title,
     description,
+    // Icons live in public/ (and public/NY for the holiday set, see lib/season.ts).
+    icons: {
+      icon: [
+        { url: ICONS.favicon, sizes: "any" },
+        { url: ICONS.icon, type: "image/png", sizes: "512x512" },
+      ],
+      apple: { url: ICONS.apple, sizes: "180x180" },
+    },
     alternates: {
       canonical: localePath(lng),
       languages: {
@@ -76,7 +85,10 @@ export default async function RootLayout({ children, params }: Readonly<{ childr
   const lng = await resolveLocale(params);
   return (
     // suppressHydrationWarning: the inline script below adds `motion` to <html> before React hydrates.
-    <html lang={lng} className={`${manrope.variable} ${plex.variable} ${geist.variable}`} suppressHydrationWarning>
+    <html lang={lng} className={`${manrope.variable} ${plex.variable} ${geist.variable}`}
+      data-christmas={CHRISTMAS || undefined}
+      suppressHydrationWarning
+    >
       <head>
         {/* Hide the animated pieces before the first paint so GSAP can fade them in without a flash
             (see globals.css). A plain inline script on purpose: next/script's beforeInteractive is only

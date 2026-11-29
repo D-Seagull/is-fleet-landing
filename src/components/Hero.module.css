@@ -3,7 +3,7 @@
 .bg {
   background:
     linear-gradient(180deg, rgba(243, 245, 248, 0) 82%, var(--ground) 100%),
-    url("/bg-map.webp") right center / cover no-repeat,
+    var(--bg-map) right center / cover no-repeat,
     #eaf4fd;
   /* room for the fixed header, which floats over the map */
   padding-top: var(--header-h);
