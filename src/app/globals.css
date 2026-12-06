@@ -30,7 +30,7 @@
   --header-h: 69px;
   --max: 1280px;
   --radius: 20px;
-  /* Section photos; the holiday set (public/NY) takes over under html[data-christmas] (lib/season.ts) */
+  /* Section photos; the holiday set (public/NY) takes over under html[data-christmas] (set from the admin logo theme, lib/season.ts) */
   --bg-map: url("/bg-map.webp");
   --bg-truck-map: url("/bg-truck-map.webp");
 }

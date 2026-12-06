@@ -6,12 +6,12 @@ import ui from "@/styles/ui.module.css";
 import { Logo } from "./Logo";
 import styles from "./SiteFooter.module.css";
 
-export function SiteFooter({ lng }: { lng: Locale }) {
+export function SiteFooter({ lng, christmas }: { lng: Locale; christmas?: boolean }) {
   const t = getT(lng);
   return (
     <footer className={styles.footer}>
       <div className={cx(ui.wrap, styles.inner)}>
-        <Logo href="#top" label={t("footer.backToTop")} small />
+        <Logo href="#top" label={t("footer.backToTop")} small christmas={christmas} />
         <span className={styles.copy}>© {new Date().getFullYear()} IS Fleet</span>
         {/* The app lives on its own site: open it in a new tab and keep the landing */}
         <nav className={styles.links} aria-label={t("footer.label")}>

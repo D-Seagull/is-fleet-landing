@@ -11,10 +11,12 @@ import { Who } from "@/components/Who";
 import { defaultLocale, locales } from "@/i18n/config";
 import { resolveLocale, type LocaleParams } from "@/i18n/params";
 import { resources } from "@/i18n/resources";
+import { getLogoTheme } from "@/lib/season";
 import ui from "@/styles/ui.module.css";
 
 export default async function Home({ params }: { params: LocaleParams }) {
   const lng = await resolveLocale(params);
+  const christmas = (await getLogoTheme()) === "christmas";
   // The English page may offer the visitor's own language — in that language.
   const suggestions =
     lng === defaultLocale
@@ -23,7 +25,7 @@ export default async function Home({ params }: { params: LocaleParams }) {
 
   return (
     <>
-      <SiteHeader />
+      <SiteHeader christmas={christmas} />
       <main>
         <Hero lng={lng} />
         <div className={ui.wrap}>
@@ -34,7 +36,7 @@ export default async function Home({ params }: { params: LocaleParams }) {
           <DemoSection lng={lng} />
         </div>
       </main>
-      <SiteFooter lng={lng} />
+      <SiteFooter lng={lng} christmas={christmas} />
       {suggestions && <LanguageSuggest suggestions={suggestions} />}
       <Motion />
     </>

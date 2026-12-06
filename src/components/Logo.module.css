@@ -20,7 +20,7 @@
   }
 }
 
-/* New Year wordmark (lib/season.ts): the hat sits above the letters, so the image is taller */
+/* New Year wordmark (public/NY/logo-ny.webp): the hat sits above the letters, so the image is taller */
 .ny img {
   height: 28px;
 }

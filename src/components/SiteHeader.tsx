@@ -13,7 +13,7 @@ import styles from "./SiteHeader.module.css";
 /** Extra scroll (px) after the hero story before the header shrinks. */
 const SHRINK_DELAY = 200;
 
-export function SiteHeader() {
+export function SiteHeader({ christmas }: { christmas?: boolean }) {
   const { t } = useTranslation();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -35,7 +35,7 @@ export function SiteHeader() {
   return (
     <header className={cx(styles.header, scrolled && styles.scrolled)}>
       <div className={cx(ui.wrap, styles.nav)}>
-        <Logo href="#top" label={t("nav.home")} />
+        <Logo href="#top" label={t("nav.home")} christmas={christmas} />
         <nav className={styles.links} aria-label={t("nav.main")}>
           {navLinks.map((l) => (
             <a key={l.href} href={l.href}>{t(l.key)}</a>
