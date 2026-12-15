@@ -76,6 +76,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .motion [data-story-phone] {
     opacity: 0;
   }
+  /* The phones slide in on scroll: their own compositor layers, so a frame is a move, not a repaint */
+  .motion [data-story-phone] {
+    will-change: transform, opacity;
+  }
 }
 @media (min-width: 900px) and (min-height: 560px) and (pointer: fine),
   (min-width: 900px) and (min-height: 560px) and (orientation: landscape) {

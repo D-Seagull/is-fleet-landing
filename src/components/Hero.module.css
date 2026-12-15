@@ -44,17 +44,15 @@
   flex-direction: column;
   gap: 22px;
 }
-/* Faint frosted patch behind the headline and slogan: softens the route map under the text (its
-   silhouette stays readable) and fades
-   out at the edges (mask), so there is no visible box. */
+/* Faint light patch behind the headline and slogan: softens the route map under the text (its
+   silhouette stays readable) and fades out at the edges, so there is no visible box. A plain
+   gradient, not backdrop-filter + mask: those were re-composited on every frame of the scroll story. */
 .copy::before {
   content: "";
   position: absolute;
   inset: -48px -72px -40px -64px;
   z-index: -1;
-  background: rgba(243, 247, 252, 0.1);
-  backdrop-filter: blur(1px);
-  mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
+  background: radial-gradient(closest-side, rgba(243, 247, 252, 0.45) 62%, rgba(243, 247, 252, 0) 100%);
   pointer-events: none;
 }
 .badge {

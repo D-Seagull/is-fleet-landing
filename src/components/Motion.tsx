@@ -159,7 +159,6 @@ export function Motion() {
       if (!story) return;
       const steps = gsap.utils.toArray<HTMLElement>("[data-story-step]", story);
       const phones = gsap.utils.toArray<HTMLElement>("[data-story-phone]", story);
-      const desk = story.querySelector("[data-story-desk]");
       const hero = story.firstElementChild as HTMLElement;
       // Where the sticky hero rests: at the top, or — when it is taller than the window (a small
       // laptop, browser zoom) — with its bottom edge on screen, so the phones that slide in are seen.
@@ -187,7 +186,8 @@ export function Motion() {
           // The story starts as the hero comes to rest (scroll 0 when it fits the window).
           start: () => `top ${stickAt()}px`,
           end: `+=${STORY_SCROLL}`,
-          scrub: 0.6,
+          // A touch more catch-up than before, so wheel ticks blend into one glide
+          scrub: 1,
           // Tell the header where the story ends: it stays full-size while the story plays and
           // only shrinks once the page scrolls on past it (see SiteHeader).
           onRefresh: (self) => {
@@ -197,9 +197,9 @@ export function Motion() {
       });
       tl.addLabel("manager", 0).addLabel("driver", STEP);
       tl.fromTo(steps.slice(1), { opacity: dim }, { opacity: dim, duration: 0 }, 0);
-      tl.to(steps[0], { opacity: dim, duration: STEP }, "manager")
-        .to(steps[1], { opacity: 1, duration: STEP }, "manager")
-        .fromTo(desk, { scale: 1 }, { scale: 0.96, duration: STEP }, "manager");
+      // The web app window stays put: scaling it (a big zoomed DOM with shadows and a filtered
+      // wallpaper) re-rasterised it on every frame — the stutter in the story.
+      tl.to(steps[0], { opacity: dim, duration: STEP }, "manager").to(steps[1], { opacity: 1, duration: STEP }, "manager");
       slideIn(phones[0], "manager");
       tl.to(steps[1], { opacity: dim, duration: STEP }, "driver").to(steps[2], { opacity: 1, duration: STEP }, "driver");
       slideIn(phones[1], "driver");
