@@ -96,6 +96,30 @@
       }
     }
   },
+  "ai": {
+    "eyebrow": "AI order import",
+    "title": "From order to trip in a minute",
+    "sub": "No more missed details — everything reaches the driver. No loading, unloading or extra stop slips through because there was no time.",
+    "points": {
+      "file": "Any format — a forwarder's PDF or the e-mail text",
+      "stops": "Stops, time windows, references and crossings — straight into the trip",
+      "notes": "Driver instructions in the driver's language, without commercial terms",
+      "check": "The dispatcher only reviews and confirms the trip"
+    },
+    "availability": "Available on request — ask about it when you book a demo.",
+    "demo": {
+      "aria": "A transport order PDF turning into a filled-in trip draft in the IS Fleet web app",
+      "newTrip": "New trip",
+      "draft": "AI draft — check before saving",
+      "route": "Route",
+      "loading": "Loading",
+      "waypoint": "Waypoint",
+      "unloading": "Unloading",
+      "notes": "Notes for the driver",
+      "create": "Create trip",
+      "reading": "Reading the order…"
+    }
+  },
   "apps": {
     "eyebrow": "Three apps, one account",
     "title": "In the office, on the phone, behind the wheel",

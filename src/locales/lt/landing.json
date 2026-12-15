@@ -96,6 +96,30 @@
       }
     }
   },
+  "ai": {
+    "eyebrow": "Užsakymų importas su AI",
+    "title": "Nuo užsakymo iki reiso per minutę",
+    "sub": "Jokių praleistų detalių — visa informacija pasieks vairuotoją. Joks pakrovimas, iškrovimas ar papildomas sustojimas nebus praleistas dėl laiko stokos.",
+    "points": {
+      "file": "Bet koks formatas — ekspeditoriaus PDF ar laiško tekstas",
+      "stops": "Sustojimai, laiko langai, nuorodos ir keltai — iškart reise",
+      "notes": "Instrukcijos vairuotojui jo kalba, be komercinių sąlygų",
+      "check": "Dispečeris tik patikrina ir patvirtina reisą"
+    },
+    "availability": "Teikiama pagal užklausą — paklauskite užsisakydami demonstraciją.",
+    "demo": {
+      "aria": "PDF transporto užsakymas virsta užpildytu reiso juodraščiu IS Fleet žiniatinklio programoje",
+      "newTrip": "Naujas reisas",
+      "draft": "AI juodraštis — patikrinkite prieš išsaugodami",
+      "route": "Maršrutas",
+      "loading": "Pakrovimas",
+      "waypoint": "Tarpinis taškas",
+      "unloading": "Iškrovimas",
+      "notes": "Pastabos vairuotojui",
+      "create": "Sukurti reisą",
+      "reading": "Skaitau užsakymą…"
+    }
+  },
   "apps": {
     "eyebrow": "Trys programėlės, viena paskyra",
     "title": "Biure, telefone, prie vairo",

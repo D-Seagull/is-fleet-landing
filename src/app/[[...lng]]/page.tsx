@@ -2,6 +2,7 @@ import { Apps } from "@/components/Apps";
 import { Compare } from "@/components/Compare";
 import { DemoSection } from "@/components/DemoSection";
 import { Features } from "@/components/Features";
+import { AiImport } from "@/components/AiImport";
 import { Hero } from "@/components/Hero";
 import { LanguageSuggest, type Suggestions } from "@/components/LanguageSuggest";
 import { Motion } from "@/components/Motion";
@@ -31,6 +32,7 @@ export default async function Home({ params }: { params: LocaleParams }) {
         <div className={ui.wrap}>
           <Compare lng={lng} />
           <Features lng={lng} />
+          <AiImport lng={lng} />
           <Apps lng={lng} />
           <Who lng={lng} />
           <DemoSection lng={lng} />

@@ -51,6 +51,53 @@ export function Motion() {
         { scale: 3, opacity: 0, duration: 1.6, ease: "power2.out", repeat: -1, repeatDelay: 0.3 },
       );
 
+      // AI order import demo (AiImport.tsx): the orders play in turn — a beam reads one line by line, each
+      // line lands in its trip draft, the Create button appears, a short hold, then the next order. Loops
+      // while the section is on screen and pauses when it scrolls away.
+      gsap.utils.toArray<HTMLElement>("[data-ai-demo]").forEach((demo) => {
+        const docs = gsap.utils.toArray<HTMLElement>("[data-ai-order]", demo);
+        const trips = gsap.utils.toArray<HTMLElement>("[data-ai-trip]", demo);
+        const tl = gsap.timeline({ repeat: -1, paused: true });
+        docs.forEach((doc, k) => {
+          const trip = trips[k];
+          const inDoc = gsap.utils.selector(doc);
+          const inTrip = gsap.utils.selector(trip);
+          const start = tl.duration();
+          tl.fromTo(doc, { y: 14, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.45, ease: "power2.out" }, start)
+            .set(inTrip("[data-ai-out]"), { y: 10, autoAlpha: 0 }, start)
+            .fromTo(trip, { y: 0, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.35 }, start + 0.1)
+            .fromTo(
+              inDoc("[data-ai-scan]"),
+              { top: "0%", autoAlpha: 0 },
+              { top: "100%", autoAlpha: 1, duration: 2.4, ease: "none" },
+              start + 0.5,
+            );
+          [1, 2, 3, 4].forEach((n, i) => {
+            const at = start + 0.8 + i * 0.5;
+            tl.fromTo(
+              inDoc(`[data-ai-src="${n}"]`),
+              { backgroundColor: "rgba(8, 196, 234, 0)" },
+              { backgroundColor: "rgba(8, 196, 234, 0.14)", duration: 0.3 },
+              at,
+            ).to(inTrip(`[data-ai-out="${n}"]`), { y: 0, autoAlpha: 1, duration: 0.5, ease: "power2.out" }, at + 0.2);
+          });
+          tl.to(inDoc("[data-ai-scan]"), { autoAlpha: 0, duration: 0.3 })
+            .to(inTrip('[data-ai-out="5"]'), { y: 0, autoAlpha: 1, duration: 0.45, ease: "back.out(2)" }, "<")
+            .to({}, { duration: 2.6 })
+            .to([doc, trip], { y: -8, autoAlpha: 0, duration: 0.4, ease: "power1.in" })
+            .set(inDoc("[data-ai-src]"), { backgroundColor: "rgba(8, 196, 234, 0)" });
+        });
+        ScrollTrigger.create({
+          trigger: demo,
+          start: "top 75%",
+          end: "bottom top",
+          onEnter: () => tl.play(),
+          onEnterBack: () => tl.play(),
+          onLeave: () => tl.pause(),
+          onLeaveBack: () => tl.pause(),
+        });
+      });
+
       const hidden = { y: 28, autoAlpha: 0 };
       const shown = { y: 0, autoAlpha: 1, duration: 0.7, ease: "power2.out" };
 

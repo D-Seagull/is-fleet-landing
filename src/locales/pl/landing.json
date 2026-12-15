@@ -96,6 +96,30 @@
       }
     }
   },
+  "ai": {
+    "eyebrow": "Import zleceń z AI",
+    "title": "Od zlecenia do trasy w minutę",
+    "sub": "Koniec z pominiętymi szczegółami — wszystkie informacje trafią do kierowcy. Żaden załadunek, rozładunek ani dodatkowy przystanek nie umknie z braku czasu.",
+    "points": {
+      "file": "Dowolny format — PDF od spedytora lub treść maila",
+      "stops": "Przystanki, okna czasowe, numery referencyjne i przeprawy — od razu w trasie",
+      "notes": "Instrukcje dla kierowcy w jego języku, bez warunków handlowych",
+      "check": "Dyspozytor tylko sprawdza i zatwierdza trasę"
+    },
+    "availability": "Dostępne na życzenie — zapytaj przy umawianiu demo.",
+    "demo": {
+      "aria": "Zlecenie transportowe w PDF zamienia się w wypełniony szkic trasy w aplikacji webowej IS Fleet",
+      "newTrip": "Nowa trasa",
+      "draft": "Szkic od AI — sprawdź przed zapisaniem",
+      "route": "Trasa",
+      "loading": "Załadunek",
+      "waypoint": "Punkt pośredni",
+      "unloading": "Rozładunek",
+      "notes": "Uwagi dla kierowcy",
+      "create": "Utwórz trasę",
+      "reading": "Odczytuję zlecenie…"
+    }
+  },
   "apps": {
     "eyebrow": "Trzy aplikacje, jedno konto",
     "title": "W biurze, w telefonie, za kierownicą",

@@ -59,6 +59,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
    start within 3s, the <head> script drops `motion` and it all simply shows (layout.tsx). */
 .motion:not([data-intro-done]) [data-hero-item],
 .motion [data-reveal],
+.motion [data-ai-out],
 .motion [data-stagger] > * {
   opacity: 0;
 }

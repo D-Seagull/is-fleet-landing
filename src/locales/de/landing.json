@@ -96,6 +96,30 @@
       }
     }
   },
+  "ai": {
+    "eyebrow": "KI-Auftragsimport",
+    "title": "Vom Auftrag zur Fahrt in einer Minute",
+    "sub": "Keine übersehenen Details mehr — alle Informationen erreichen den Fahrer. Keine Beladung, Entladung und kein Zwischenstopp geht aus Zeitmangel verloren.",
+    "points": {
+      "file": "Jedes Format — PDF vom Spediteur oder E-Mail-Text",
+      "stops": "Stopps, Zeitfenster, Referenzen und Fähren — direkt in der Fahrt",
+      "notes": "Fahreranweisungen in der Sprache des Fahrers, ohne Konditionen",
+      "check": "Der Disponent prüft und bestätigt nur noch die Fahrt"
+    },
+    "availability": "Auf Anfrage verfügbar — fragen Sie bei der Demo-Buchung danach.",
+    "demo": {
+      "aria": "Ein Transportauftrag als PDF wird in der IS Fleet Web-App zu einem ausgefüllten Fahrtentwurf",
+      "newTrip": "Neue Fahrt",
+      "draft": "KI-Entwurf — vor dem Speichern prüfen",
+      "route": "Route",
+      "loading": "Beladung",
+      "waypoint": "Zwischenstopp",
+      "unloading": "Entladung",
+      "notes": "Hinweise für den Fahrer",
+      "create": "Fahrt anlegen",
+      "reading": "Auftrag wird gelesen…"
+    }
+  },
   "apps": {
     "eyebrow": "Drei Apps, ein Konto",
     "title": "Im Büro, auf dem Handy, am Steuer",
