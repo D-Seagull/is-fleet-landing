@@ -1,5 +1,9 @@
 /* Design tokens + element defaults only. Component styles live next to each component in *.module.css. */
 :root {
+  /* Self-hosted families (layout.tsx imports the Fontsource CSS) */
+  --font-manrope: "Manrope Variable";
+  --font-plex: "IBM Plex Sans";
+  --font-geist: "Geist Variable";
   --navy: #0b1f33;
   --navy-2: #12324f;
   --navy-3: #0e3a66;

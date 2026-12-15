@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, IBM_Plex_Sans, Manrope } from "next/font/google";
 import { defaultLocale, localePath, locales, ogLocales } from "@/i18n/config";
 import { I18nProvider } from "@/i18n/I18nProvider";
 import { resolveLocale, type LocaleParams } from "@/i18n/params";
@@ -7,28 +6,16 @@ import { resources } from "@/i18n/resources";
 import { getT } from "@/i18n/server";
 import { getLogoTheme, iconsFor } from "@/lib/season";
 import { SITE_URL, site } from "@/lib/site";
+// Fonts are self-hosted from npm (Fontsource), not next/font/google: Google Fonts downloads at build
+// time kept failing on Vercel ("Can't resolve …/font/google/font"). Each CSS file carries per-script
+// unicode-ranges, so a browser only fetches the Latin / Cyrillic files a page needs. The family names
+// are wired to --font-manrope / --font-plex / --font-geist in globals.css.
+import "@fontsource-variable/manrope/index.css";
+import "@fontsource/ibm-plex-sans/400.css";
+import "@fontsource/ibm-plex-sans/500.css";
+import "@fontsource/ibm-plex-sans/600.css";
+import "@fontsource-variable/geist/index.css";
 import "../globals.css";
-
-const manrope = Manrope({
-  subsets: ["latin", "latin-ext", "cyrillic"],
-  weight: ["600", "700", "800"],
-  variable: "--font-manrope",
-  display: "swap",
-});
-
-const plex = IBM_Plex_Sans({
-  subsets: ["latin", "latin-ext", "cyrillic"],
-  weight: ["400", "500", "600"],
-  variable: "--font-plex",
-  display: "swap",
-});
-
-// The web app's own font — used only inside the hero's app mockup.
-const geist = Geist({
-  subsets: ["latin", "latin-ext", "cyrillic"],
-  variable: "--font-geist",
-  display: "swap",
-});
 
 type Params = LocaleParams;
 
@@ -90,7 +77,7 @@ export default async function RootLayout({ children, params }: Readonly<{ childr
   const christmas = (await getLogoTheme()) === "christmas";
   return (
     // suppressHydrationWarning: the inline script below adds `motion` to <html> before React hydrates.
-    <html lang={lng} className={`${manrope.variable} ${plex.variable} ${geist.variable}`}
+    <html lang={lng}
       data-christmas={christmas || undefined}
       suppressHydrationWarning
     >
