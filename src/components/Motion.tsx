@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -23,6 +24,31 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 const DESKTOP_MOTION = "(min-width: 900px) and (pointer: fine), (min-width: 900px) and (orientation: landscape)";
 
 export function Motion() {
+  // In-page links (#demo, #features, the logo's #top…) scroll smoothly. Not CSS scroll-behavior: smooth —
+  // that also animates ScrollTrigger's own scroll resets on refresh, a visible scroll + jerk on load.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const link = (e.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href^="#"]');
+      const hash = link?.getAttribute("href");
+      if (!hash || hash === "#") return;
+      const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (!target) return;
+      e.preventDefault();
+      const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+      // #top is the sticky hero: its box says "here" wherever the page is, so go to the very top
+      if (target.id === "top") window.scrollTo({ top: 0, behavior });
+      else target.scrollIntoView({ behavior, block: "start" });
+      if (window.location.hash !== hash) {
+        history.pushState(null, "", hash);
+        // DemoForm picks its tab from the hash
+        window.dispatchEvent(new HashChangeEvent("hashchange"));
+      }
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+
   useGSAP(() => {
     const mm = gsap.matchMedia();
 
@@ -74,12 +100,18 @@ export function Motion() {
             );
           [1, 2, 3, 4].forEach((n, i) => {
             const at = start + 0.8 + i * 0.5;
-            tl.fromTo(
-              inDoc(`[data-ai-src="${n}"]`),
-              { backgroundColor: "rgba(8, 196, 234, 0)" },
-              { backgroundColor: "rgba(8, 196, 234, 0.14)", duration: 0.3 },
-              at,
-            ).to(inTrip(`[data-ai-out="${n}"]`), { y: 0, autoAlpha: 1, duration: 0.5, ease: "power2.out" }, at + 0.2);
+            // Not every order has every line (no crossing on the German one)
+            const line = inDoc(`[data-ai-src="${n}"]`);
+            const field = inTrip(`[data-ai-out="${n}"]`);
+            if (line.length) {
+              tl.fromTo(
+                line,
+                { backgroundColor: "rgba(8, 196, 234, 0)" },
+                { backgroundColor: "rgba(8, 196, 234, 0.14)", duration: 0.3 },
+                at,
+              );
+            }
+            if (field.length) tl.to(field, { y: 0, autoAlpha: 1, duration: 0.5, ease: "power2.out" }, at + 0.2);
           });
           tl.to(inDoc("[data-ai-scan]"), { autoAlpha: 0, duration: 0.3 })
             .to(inTrip('[data-ai-out="5"]'), { y: 0, autoAlpha: 1, duration: 0.45, ease: "back.out(2)" }, "<")
