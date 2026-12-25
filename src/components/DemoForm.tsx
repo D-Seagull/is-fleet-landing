@@ -25,7 +25,7 @@ const modeFromHash = (): Mode | null =>
  * The page's CTAs pick the tab through the URL hash (#trial / #demo).
  */
 export function DemoForm() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [mode, setMode] = useState<Mode>(TRIAL_OPEN ? "trial" : "demo");
   const [status, setStatus] = useState<Status>({ kind: "idle" });
 
@@ -50,17 +50,12 @@ export function DemoForm() {
     const d = new FormData(form);
     const str = (k: string) => String(d.get(k) ?? "");
     const email = str("email");
+    // `lang`: the mails come in the language of this page
+    const common = { name: str("name"), email, trucks: str("trucks"), lang: i18n.language, website: str("website") };
     const body =
       mode === "trial"
-        ? { companyName: str("company"), name: str("name"), email, trucks: str("trucks"), website: str("website") }
-        : {
-            name: str("name"),
-            company: str("company"),
-            email,
-            trucks: str("trucks"),
-            message: str("message"),
-            website: str("website"),
-          };
+        ? { ...common, companyName: str("company") }
+        : { ...common, company: str("company"), message: str("message") };
 
     setStatus({ kind: "sending" });
     try {
