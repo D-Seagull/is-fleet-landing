@@ -194,7 +194,7 @@
     "sending": "Wird gesendet…",
     "submitTrial": "Kostenlos testen",
     "submitDemo": "Demo buchen",
-    "trialHint": "Wir schicken Ihnen per E-Mail einen Link, um Ihr Passwort festzulegen. Keine Kreditkarte nötig.",
+    "trialHint": "30 Tage kostenlos, keine Kreditkarte nötig. Wir schicken Ihnen per E-Mail einen Link, um Ihr Passwort festzulegen.",
     "done": {
       "trialTitle": "Schauen Sie in Ihr Postfach",
       "trialText": "Wir haben einen Link an <b>{{email}}</b> geschickt. Öffnen Sie ihn, um Ihr Passwort festzulegen und sich in Ihrem neuen Arbeitsbereich anzumelden — dann fügen Sie Ihre Lkw, Manager und Fahrer hinzu.",

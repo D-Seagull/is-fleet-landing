@@ -194,7 +194,7 @@
     "sending": "Siunčiama…",
     "submitTrial": "Išbandyti nemokamai",
     "submitDemo": "Užsakyti demonstraciją",
-    "trialHint": "Atsiųsime el. laiške nuorodą slaptažodžiui nustatyti. Kortelės nereikia.",
+    "trialHint": "30 dienų nemokamai, kortelės nereikia. Atsiųsime el. laiške nuorodą slaptažodžiui nustatyti.",
     "done": {
       "trialTitle": "Patikrinkite el. paštą",
       "trialText": "Išsiuntėme nuorodą adresu <b>{{email}}</b>. Atverkite ją, nustatykite slaptažodį ir prisijunkite prie naujos darbo erdvės, — tada pridėkite vilkikus, vadybininkus ir vairuotojus.",

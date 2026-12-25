@@ -194,7 +194,7 @@
     "sending": "Wysyłanie…",
     "submitTrial": "Wypróbuj za darmo",
     "submitDemo": "Umów demo",
-    "trialHint": "Wyślemy Ci e-mailem link do ustawienia hasła. Karta nie jest potrzebna.",
+    "trialHint": "30 dni za darmo, karta nie jest potrzebna. Wyślemy Ci e-mailem link do ustawienia hasła.",
     "done": {
       "trialTitle": "Sprawdź skrzynkę",
       "trialText": "Wysłaliśmy link na adres <b>{{email}}</b>. Otwórz go, aby ustawić hasło i zalogować się do nowego obszaru roboczego — a potem dodaj ciężarówki, menedżerów i kierowców.",

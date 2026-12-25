@@ -194,7 +194,7 @@
     "sending": "Sending…",
     "submitTrial": "Start free trial",
     "submitDemo": "Book a Demo",
-    "trialHint": "We'll email you a link to set your password. No card needed.",
+    "trialHint": "30 days free, no card needed. We'll email you a link to set your password.",
     "done": {
       "trialTitle": "Check your inbox",
       "trialText": "We've sent a link to <b>{{email}}</b>. Open it to set your password and sign in to your new workspace — then add your trucks, managers and drivers.",
