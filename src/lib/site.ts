@@ -14,9 +14,9 @@ export const SITE_URL = requireUrl("NEXT_PUBLIC_SITE_URL", process.env.NEXT_PUBL
 export const APP_URL = requireUrl("NEXT_PUBLIC_APP_URL", process.env.NEXT_PUBLIC_APP_URL);
 /** Backend the public forms post to (POST /public/trial-signup, /public/demo-request). */
 export const API_URL = requireUrl("NEXT_PUBLIC_API_URL", process.env.NEXT_PUBLIC_API_URL);
-/** Self-serve trial is closed while the app is in testing: the CTAs book a demo and the form
- *  shows the trial as "soon". Flip to true to open sign-ups (the backend side is live). */
-export const TRIAL_OPEN = false;
+/** Self-serve trial: the main CTAs open the trial form (creates the company, mails the register link).
+ *  Set to false to close sign-ups: the CTAs book a demo instead and the form shows the trial as "soon". */
+export const TRIAL_OPEN: boolean = true;
 /** Where the main call to action points; `labelKey` is a translation key. */
 export const PRIMARY_CTA = TRIAL_OPEN
   ? { href: "#trial", labelKey: "cta.trial" as const }

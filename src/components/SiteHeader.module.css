@@ -195,6 +195,38 @@
     margin-right: -10px;
   }
 }
+/* The tightest desktop header: "Попробовать бесплатно" / "Išbandyti nemokamai" + four links */
+@media (min-width: 900px) and (max-width: 979px) {
+  .nav {
+    gap: 12px;
+    padding-inline: 20px;
+  }
+  .nav img,
+  .scrolled .nav img {
+    height: 21px;
+  }
+  .links {
+    gap: 11px;
+    font-size: 13px;
+  }
+  .login,
+  .cta {
+    font-size: 13px;
+  }
+  .cta {
+    padding: 0 11px;
+  }
+}
+/* The smallest phones (320px): long "Log in" words */
+@media (max-width: 339px) {
+  .nav {
+    gap: 2px;
+  }
+  .login {
+    padding: 12px 2px;
+    font-size: 13px;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .header,
